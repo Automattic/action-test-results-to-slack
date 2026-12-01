@@ -2361,11 +2361,11 @@ software or this license, under any kind of legal claim.***
 ---
 
 Name: minimatch
-Version: 11.0.3
+Version: 11.0.8
 License: BlueOak-1.0.0
 Private: false
 Description: a glob matcher in javascript
-Repository: git@github.com:isaacs/minimatch
+Repository: git+ssh://git@github.com/isaacs/minimatch.git
 Author: Isaac Z. Schlueter <i@izs.me> (http://blog.izs.me)
 License Text:
 ===
