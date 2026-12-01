@@ -44288,6 +44288,17 @@ var Ns = Object.assign(Ds, {
 	unescape: st
 });
 Ns.glob = Ns;
+// src/escape-mrkdwn.js
+/**
+* Escapes the characters Slack parses as mentions and links in mrkdwn text.
+*
+* @see https://docs.slack.dev/messaging/formatting-message-text/#escaping
+* @param {string} text - untrusted text.
+* @return {string} text safe to embed in mrkdwn.
+*/
+function escapeMrkdwn(text) {
+	return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
 // src/playwright.js
 /**
 * Parses multiple Playwright JSON reports and returns details about the failed tests.
@@ -44307,15 +44318,16 @@ function getPlaywrightBlocks() {
 		specsCount += specs.length;
 		specs.forEach((spec) => {
 			if (!spec.ok) {
-				failedTests.push(`- ${spec.title}`);
+				const title = escapeMrkdwn(spec.title);
+				failedTests.push(`- ${title}`);
 				spec.tests.forEach((t) => {
 					t.results.forEach((r) => {
-						const content = `\`\`\`${r.error ? r.error.message : "unknown error"}\`\`\``;
+						const content = `\`\`\`${escapeMrkdwn(r.error?.message ?? "unknown error")}\`\`\``;
 						failureDetailsBlocks.push({ type: "divider" }, {
 							type: "context",
 							elements: [{
 								type: "mrkdwn",
-								text: `*${spec.title} ${r.retry > 0 ? "retry #" + r.retry : ""}*`
+								text: `*${title} ${r.retry > 0 ? "retry #" + r.retry : ""}*`
 							}, {
 								type: "mrkdwn",
 								text: content.substring(0, 3e3)
@@ -49482,16 +49494,6 @@ function getIssueText(issue) {
 function toArray(value) {
 	if (value === void 0 || value === null) return [];
 	return Array.isArray(value) ? value : [value];
-}
-/**
-* Escapes the characters Slack parses as mentions and links in mrkdwn text.
-*
-* @see https://docs.slack.dev/messaging/formatting-message-text/#escaping
-* @param {string} text - untrusted report text.
-* @return {string} text safe to embed in mrkdwn.
-*/
-function escapeMrkdwn(text) {
-	return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 // src/message.js
 const { context: { eventName, sha, payload, runId, actor, serverUrl } } = github_exports;

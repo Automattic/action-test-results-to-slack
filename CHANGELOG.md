@@ -16,6 +16,7 @@ This is an alpha version! The changes listed here are not final.
 - Update package dependencies.
 
 ### Fixed
+- Harden Slack markdown handling.
 - Support workflow_dispatch events without grouping unrelated manual runs.
 
 ## [0.5.2] - 2026-10-15
