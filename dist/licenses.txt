@@ -2361,7 +2361,7 @@ software or this license, under any kind of legal claim.***
 ---
 
 Name: minimatch
-Version: 11.0.8
+Version: 11.0.10
 License: BlueOak-1.0.0
 Private: false
 Description: a glob matcher in javascript

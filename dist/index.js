@@ -50708,13 +50708,13 @@ var Matcher = class {
 		return show(this.#start);
 	}
 };
-// ../../../node_modules/.pnpm/minimatch@11.0.8/node_modules/minimatch/dist/esm/assert-valid-pattern.js
+// ../../../node_modules/.pnpm/minimatch@11.0.10/node_modules/minimatch/dist/esm/assert-valid-pattern.js
 const MAX_PATTERN_LENGTH = 65536;
 const assertValidPattern = (pattern) => {
 	if (typeof pattern !== "string") throw new TypeError("invalid pattern");
 	if (pattern.length > MAX_PATTERN_LENGTH) throw new TypeError("pattern is too long");
 };
-// ../../../node_modules/.pnpm/minimatch@11.0.8/node_modules/minimatch/dist/esm/escape.js
+// ../../../node_modules/.pnpm/minimatch@11.0.10/node_modules/minimatch/dist/esm/escape.js
 /**
 * Escape all magic characters in a glob pattern.
 *
@@ -50738,7 +50738,7 @@ const escape = (s, { windowsPathsNoEscape = false, magicalBraces = false } = {})
 	if (c === "!") return (windowsPathsNoEscape ? "@(!)" : "\\!") + e.slice(1);
 	return e;
 };
-// ../../../node_modules/.pnpm/minimatch@11.0.8/node_modules/minimatch/dist/esm/unescape.js
+// ../../../node_modules/.pnpm/minimatch@11.0.10/node_modules/minimatch/dist/esm/unescape.js
 /**
 * Un-escape a string that has been escaped with {@link escape}.
 *
@@ -50766,7 +50766,7 @@ const unescape = (s, { windowsPathsNoEscape = false, magicalBraces = true } = {}
 	if (magicalBraces) return windowsPathsNoEscape ? s.replace(/\[([^/\\])\]/g, "$1") : s.replace(/((?!\\).|^)\[([^/\\])\]/g, "$1$2").replace(/\\([^/])/g, "$1");
 	return windowsPathsNoEscape ? s.replace(/\[([^/\\{}])\]/g, "$1") : s.replace(/((?!\\).|^)\[([^/\\{}])\]/g, "$1$2").replace(/\\([^/{}])/g, "$1");
 };
-// ../../../node_modules/.pnpm/minimatch@11.0.8/node_modules/minimatch/dist/esm/index.js
+// ../../../node_modules/.pnpm/minimatch@11.0.10/node_modules/minimatch/dist/esm/index.js
 const DEFAULT_BRACE_EXPAND_MAX = 1e5;
 const DEFAULT_GLOB_STAR_RECURSION_MAX = 200;
 const AWE_KEY = "allowWindowsEscape";
@@ -50848,12 +50848,14 @@ const optionsKey = (o) => {
 	return wpe ? n + 12 : n;
 };
 const copyOptions = (o) => {
-	const copy = {};
+	const copy = Object.create(null);
 	for (const k in o) copy[k] = o[k];
 	return copy;
 };
+const noOptions = {};
 const cachedMinimatch = (pattern, options) => {
-	const key = options ? optionsKey(options) : 0;
+	options ||= noOptions;
+	const key = optionsKey(options);
 	let mm = cache.get(key)?.get(pattern);
 	if (mm) return mm;
 	mm = oldCache.get(key)?.get(pattern) ?? new Minimatch(pattern, copyOptions(options));
@@ -50872,7 +50874,6 @@ const cachedMinimatch = (pattern, options) => {
 	cacheTotalWeight += weight;
 	return mm;
 };
-/* c8 ignore start */
 const defaultPlatform = typeof process === "object" && process ? process.env?.__MINIMATCH_TESTING_PLATFORM__ || process.platform : "posix";
 const path$1 = {
 	win32: { sep: "\\" },
@@ -50921,6 +50922,20 @@ const braceExpand = (pattern, options = {}) => {
 minimatch.braceExpand = braceExpand;
 const RANGE_MIN = 100;
 const rangeRe = /(?<![\\$])\{(-?\d+)\.\.(-?\d+)\}/g;
+const inRepeatOrNegExt = (portion, mark) => {
+	const stack = [];
+	for (let i = 0; i < portion.length; i++) {
+		const c = portion.charAt(i);
+		if (c === "\\") i++;
+		else if (c === mark) {
+			if (stack.some((t) => t !== "@" && t !== "?")) return true;
+		} else if (portion.charAt(i + 1) === "(" && "!?+*@".includes(c)) {
+			stack.push(c);
+			i++;
+		} else if (c === ")") stack.pop();
+	}
+	return false;
+};
 const match = (list, pattern, options = {}) => {
 	const mm = new Minimatch(pattern, options);
 	list = list.filter((f) => mm.match(f));
@@ -51674,16 +51689,13 @@ var Minimatch = class {
 		for (fi = fileIndex, pi = patternIndex, fl = Math.min(fileEnd, file.length), pl = pattern.length; fi < fl && pi < pl; fi++, pi++) {
 			let p = pattern[pi];
 			let f = file[fi];
-			/* c8 ignore start */
 			if (p === false || p === GLOBSTAR) return false;
-			/* c8 ignore stop */
 			if (!portionMatch(p, f)) return false;
 		}
 		if (fi === fl && pi === pl) return true;
 		else if (fi === fl) return partial;
 		else if (pi === pl) return fi === fl - 1 && file[fi] === "";
 		else throw new Error("wtf?");
-		/* c8 ignore stop */
 	}
 	braceExpand() {
 		return braceExpand(this.pattern, this.options);
@@ -51707,6 +51719,7 @@ var Minimatch = class {
 		for (const p of set) for (const portion of p.split("/")) {
 			const c = portion.indexOf("[");
 			if (c !== -1 && c < portion.lastIndexOf(mark)) return this.braceExpand();
+			if (!this.options.noext && inRepeatOrNegExt(portion, mark)) return this.braceExpand();
 		}
 		this.#rangeMark = mark;
 		return set;
@@ -51775,7 +51788,6 @@ var Minimatch = class {
 		return minimatch.defaults(def).Minimatch;
 	}
 };
-/* c8 ignore stop */
 minimatch.Minimatch = Minimatch;
 minimatch.escape = escape;
 minimatch.unescape = unescape;
