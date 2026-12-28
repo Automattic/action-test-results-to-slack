@@ -30913,8 +30913,8 @@ var require_follow_redirects = /* @__PURE__ */ __commonJSMin(((exports, module) 
 	});
 	module.exports.wrap = wrap;
 }));
-// ../../../node_modules/.pnpm/axios@1.21.0_debug@4.4.3_supports-color@10.2.2__supports-color@10.2.2/node_modules/axios/dist/node/axios.cjs
-/*! Axios v1.21.0 Copyright (c) 2026 Matt Zabriskie and contributors */
+// ../../../node_modules/.pnpm/axios@1.22.0_debug@4.4.3_supports-color@10.2.2__supports-color@10.2.2/node_modules/axios/dist/node/axios.cjs
+/*! Axios v1.22.0 Copyright (c) 2026 Matt Zabriskie and contributors */
 var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var FormData$1 = require_form_data();
 	var crypto = __require("crypto");
@@ -30944,7 +30944,7 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const { toString } = Object.prototype;
 	const { getPrototypeOf } = Object;
 	const { iterator, toStringTag } = Symbol;
-	const hasOwnProperty = (({ hasOwnProperty }) => (obj, prop) => hasOwnProperty.call(obj, prop))(Object.prototype);
+	const hasOwnProperty$1 = (({ hasOwnProperty }) => (obj, prop) => hasOwnProperty.call(obj, prop))(Object.prototype);
 	const isUnsafeObjectKey = (prop) => typeof prop === "string" && (prop === "__proto__" || prop === "constructor" || prop === "prototype");
 	/**
 	* Determine whether an inherited object must be treated as a shared-prototype
@@ -31001,7 +31001,7 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			seen.push(obj);
 			const prototype = getPrototypeOf(obj);
 			if (isPrototypeBoundary(obj, prototype, obj === thing)) return false;
-			if (hasOwnProperty(obj, prop)) return true;
+			if (hasOwnProperty$1(obj, prop)) return true;
 			obj = prototype;
 		}
 		return false;
@@ -31046,7 +31046,7 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			if (Object.getOwnPropertySymbols) props.push(...Object.getOwnPropertySymbols(current));
 			for (const prop of props) {
 				if (isUnsafeObjectKey(prop)) continue;
-				if (!hasOwnProperty(merged, prop)) {
+				if (!hasOwnProperty$1(merged, prop)) {
 					result[prop] = thing[prop];
 					merged[prop] = true;
 				}
@@ -31159,7 +31159,7 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	const isPlainObject = (val) => {
 		if (!isObject(val)) return false;
 		const prototype = getPrototypeOf(val);
-		return (prototype === null || prototype === Object.prototype || getPrototypeOf(prototype) === null) && (isPrototypeBoundary(val, prototype, true) || !hasOwnProperty(val, toStringTag) && !hasOwnProperty(val, iterator));
+		return (prototype === null || prototype === Object.prototype || getPrototypeOf(prototype) === null) && (isPrototypeBoundary(val, prototype, true) || !hasOwnProperty$1(val, toStringTag) && !hasOwnProperty$1(val, iterator));
 	};
 	/**
 	* Determine if a value is an empty object (safely handles Buffers)
@@ -31375,10 +31375,10 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			if (lowerCaseKeys && typeof key === "string") {
 				const lowerKey = key.toLowerCase();
 				const knownKey = lowerCaseKeys[lowerKey];
-				if (knownKey !== void 0 && hasOwnProperty(result, knownKey)) targetKey = knownKey;
+				if (knownKey !== void 0 && hasOwnProperty$1(result, knownKey)) targetKey = knownKey;
 				else lowerCaseKeys[lowerKey] = key;
 			}
-			const existing = hasOwnProperty(result, targetKey) ? result[targetKey] : void 0;
+			const existing = hasOwnProperty$1(result, targetKey) ? result[targetKey] : void 0;
 			if (isPlainObject(existing) && isPlainObject(val)) result[targetKey] = merge(existing, val);
 			else if (isPlainObject(val)) result[targetKey] = merge({}, val);
 			else if (isArray(val)) result[targetKey] = val.slice();
@@ -31530,7 +31530,7 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			if (isPrototypeBoundary(source, prototype, source === thing)) break;
 			Object.getOwnPropertyNames(source).forEach((key) => {
 				const index = +key;
-				if (Number.isInteger(index) && index >= 0 && index < i && String(index) === key && hasOwnProperty(source, key)) indexes.add(index);
+				if (Number.isInteger(index) && index >= 0 && index < i && String(index) === key && hasOwnProperty$1(source, key)) indexes.add(index);
 			});
 			source = prototype;
 		}
@@ -31793,8 +31793,8 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		forEachEntry,
 		matchAll,
 		isHTMLForm,
-		hasOwnProperty,
-		hasOwnProp: hasOwnProperty,
+		hasOwnProperty: hasOwnProperty$1,
+		hasOwnProp: hasOwnProperty$1,
 		hasOwnInPrototypeChain,
 		getSafeProp,
 		toSafeFlatObject,
@@ -32155,6 +32155,7 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	AxiosHeaders.accessor([
 		"Content-Type",
 		"Content-Length",
+		"Content-Encoding",
 		"Accept",
 		"Accept-Encoding",
 		"User-Agent",
@@ -32649,8 +32650,8 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			const handler = {
 				fulfilled,
 				rejected,
-				synchronous: options ? options.synchronous : false,
-				runWhen: options ? options.runWhen : null
+				synchronous: options && utils$1.hasOwnInPrototypeChain(options, "synchronous") ? options.synchronous : false,
+				runWhen: options && utils$1.hasOwnInPrototypeChain(options, "runWhen") ? options.runWhen : null
 			};
 			const internals = this[$internals];
 			if (this.handlers == null) this.handlers = [];
@@ -33102,6 +33103,7 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		if (!relativeURL) return baseURL;
 		let end = baseURL.length;
 		while (end > 0 && baseURL.charCodeAt(end - 1) === 47) end--;
+		if (end === 0) return "/" + relativeURL.replace(/^[/\\\t\n\r]+/, "");
 		return baseURL.slice(0, end) + "/" + relativeURL.replace(/^\/+/, "");
 	}
 	const urlParserControlCharacters = /[\t\n\r]/g;
@@ -33157,7 +33159,8 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		}
 		return requestedURL;
 	}
-	var DEFAULT_PORTS$1 = {
+	const hasOwnProperty = Object.prototype.hasOwnProperty;
+	const DEFAULT_PORTS$1 = {
 		ftp: 21,
 		gopher: 70,
 		http: 80,
@@ -33168,64 +33171,79 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	function parseUrl(urlString) {
 		try {
 			return new URL(urlString);
-		} catch {
+		} catch (err) {
 			return null;
 		}
 	}
 	/**
-	* @param {string|object|URL} url - The URL as a string or URL instance, or a
-	*   compatible object (such as the result from legacy url.parse).
-	* @return {string} The URL of the proxy that should handle the request to the
-	*  given URL. If no proxy is set, this will be an empty string.
+	* Read one environment variable without trusting Object.prototype.
+	*
+	* A name that is not set on process.env itself is ignored when Object.prototype
+	* has a property of the same name. Any other name is read as usual, so an env
+	* object that a test runner replaces or wraps keeps working.
+	*
+	* @param {string} name The exact name of the environment variable.
+	* @returns {string|undefined} The value, or undefined when it must not be used.
 	*/
-	function getProxyForUrl(url) {
-		var parsedUrl = (typeof url === "string" ? parseUrl(url) : url) || {};
-		var proto = parsedUrl.protocol;
-		var hostname = parsedUrl.host;
-		var port = parsedUrl.port;
-		if (typeof hostname !== "string" || !hostname || typeof proto !== "string") return "";
-		proto = proto.split(":", 1)[0];
-		hostname = hostname.replace(/:\d*$/, "");
-		port = parseInt(port) || DEFAULT_PORTS$1[proto] || 0;
-		if (!shouldProxy(hostname, port)) return "";
-		var proxy = getEnv(proto + "_proxy") || getEnv("all_proxy");
-		if (proxy && proxy.indexOf("://") === -1) proxy = proto + "://" + proxy;
-		return proxy;
+	function readEnv(name) {
+		const env = process.env;
+		if (name in Object.prototype && !hasOwnProperty.call(env, name)) return;
+		return env[name];
 	}
 	/**
-	* Determines whether a given URL should be proxied.
+	* Get the value of an environment variable, preferring the lower-case name.
 	*
-	* @param {string} hostname - The host name of the URL.
-	* @param {number} port - The effective port of the URL.
-	* @returns {boolean} Whether the given URL should be proxied.
-	* @private
+	* @param {string} key The name of the environment variable.
+	* @returns {string} The value, or an empty string when it is not set.
+	*/
+	function getEnv(key) {
+		return readEnv(key.toLowerCase()) || readEnv(key.toUpperCase()) || "";
+	}
+	/**
+	* Determine whether a request to the given host and port should be proxied,
+	* according to no_proxy.
+	*
+	* @param {string} hostname The host of the URL, with IPv6 brackets kept.
+	* @param {number} port The effective port of the URL.
+	* @returns {boolean} Whether the request should be proxied.
 	*/
 	function shouldProxy(hostname, port) {
-		var NO_PROXY = getEnv("no_proxy").toLowerCase();
-		if (!NO_PROXY) return true;
-		if (NO_PROXY === "*") return false;
-		return NO_PROXY.split(/[,\s]/).every(function(proxy) {
-			if (!proxy) return true;
-			var parsedProxy = proxy.match(/^(.+):(\d+)$/);
-			var parsedProxyHostname = parsedProxy ? parsedProxy[1] : proxy;
-			var parsedProxyPort = parsedProxy ? parseInt(parsedProxy[2]) : 0;
-			if (parsedProxyPort && parsedProxyPort !== port) return true;
-			if (!/^[.*]/.test(parsedProxyHostname)) return hostname !== parsedProxyHostname;
-			if (parsedProxyHostname.charAt(0) === "*") parsedProxyHostname = parsedProxyHostname.slice(1);
-			return !hostname.endsWith(parsedProxyHostname);
+		const noProxy = getEnv("no_proxy").toLowerCase();
+		if (!noProxy) return true;
+		if (noProxy === "*") return false;
+		return noProxy.split(/[,\s]/).every((entry) => {
+			if (!entry) return true;
+			const parsedEntry = entry.match(/^(.+):(\d+)$/);
+			let entryHostname = parsedEntry ? parsedEntry[1] : entry;
+			const entryPort = parsedEntry ? parseInt(parsedEntry[2], 10) : 0;
+			if (entryPort && entryPort !== port) return true;
+			if (!/^[.*]/.test(entryHostname)) return hostname !== entryHostname;
+			if (entryHostname.charAt(0) === "*") entryHostname = entryHostname.slice(1);
+			return !hostname.endsWith(entryHostname);
 		});
 	}
 	/**
-	* Get the value for an environment variable.
+	* Get the proxy URL that should handle a request to the given URL.
 	*
-	* @param {string} key - The name of the environment variable.
-	* @return {string} The value of the environment variable.
-	* @private
+	* @param {string|URL|Object} url The request URL, a URL instance, or a
+	*   compatible object such as the result of url.parse.
+	* @returns {string} The proxy URL, or an empty string when no proxy applies.
 	*/
-	function getEnv(key) {
-		return process.env[key.toLowerCase()] || process.env[key.toUpperCase()] || "";
+	function getProxyForUrl(url) {
+		const parsedUrl = (typeof url === "string" ? parseUrl(url) : url) || {};
+		let proto = parsedUrl.protocol;
+		let hostname = parsedUrl.host;
+		let port = parsedUrl.port;
+		if (typeof hostname !== "string" || !hostname || typeof proto !== "string") return "";
+		proto = proto.split(":", 1)[0];
+		hostname = hostname.replace(/:\d*$/, "");
+		port = parseInt(port, 10) || DEFAULT_PORTS$1[proto] || 0;
+		if (!shouldProxy(hostname, port)) return "";
+		let proxy = getEnv(proto + "_proxy") || getEnv("all_proxy");
+		if (proxy && proxy.indexOf("://") === -1) proxy = proto + "://" + proxy;
+		return proxy;
 	}
-	const VERSION = "1.21.0";
+	const VERSION = "1.22.0";
 	function parseProtocol(url) {
 		const match = /^([-+\w]{1,25}):(?:\/\/)?/.exec(url);
 		return match && match[1].toLowerCase() || "";
@@ -33804,7 +33822,7 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		} catch (_err) {
 			return false;
 		}
-		const noProxy = (process.env.no_proxy || process.env.NO_PROXY || "").toLowerCase();
+		const noProxy = getEnv("no_proxy").toLowerCase();
 		if (!noProxy) return false;
 		if (noProxy === "*") return true;
 		const port = Number.parseInt(parsed.port, 10) || DEFAULT_PORTS[parsed.protocol.split(":", 1)[0]] || 0;
@@ -34127,6 +34145,20 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		for (const hook of directAgentHooks) direct[hook] = agent[hook] === transport.Agent.prototype[hook] ? transport.Agent.prototype[hook] : bind(agent[hook], agent);
 		return direct;
 	}
+	function isNonFileSocketPath(socketPath) {
+		return /^\\\\[.?]\\pipe\\/i.test(socketPath) || socketPath.charAt(0) === "\0";
+	}
+	function normalizeSocketPath(socketPath) {
+		return isNonFileSocketPath(socketPath) ? socketPath : path.resolve(socketPath);
+	}
+	const MAX_SOCKET_PATH_BYTES = 103;
+	function getConnectSocketPath(socketPath) {
+		if (isNonFileSocketPath(socketPath)) return socketPath;
+		const resolved = path.resolve(socketPath);
+		if (path.isAbsolute(socketPath) || Buffer.byteLength(resolved) <= MAX_SOCKET_PATH_BYTES) return resolved;
+		const relative = path.relative(process.cwd(), resolved) || ".";
+		return Buffer.byteLength(relative) < Buffer.byteLength(resolved) ? relative : resolved;
+	}
 	function setDirectAgent(options, configHttpAgent, configHttpsAgent) {
 		const secure = isHttps.test(options.protocol);
 		const agent = getDirectAgent(secure ? configHttpsAgent : configHttpAgent, secure ? https : http);
@@ -34171,6 +34203,38 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		return throttled;
 	};
 	const http2Sessions = new Http2Sessions();
+	const REDIRECT_OPTION_KEYS = [
+		"host",
+		"hostname",
+		"port",
+		"pathname",
+		"search",
+		"hash",
+		"query",
+		"slashes",
+		"followRedirects",
+		"trackRedirects",
+		"sensitiveHeaders"
+	];
+	const RESPONSE_OPTION_KEYS = /* @__PURE__ */ new Set(["followRedirects", "trackRedirects"]);
+	/**
+	* Give the options follow-redirects reads an own value whenever one would
+	* otherwise be inherited. dispatchBeforeRedirect also resets host, auth and
+	* query on each redirect hop. Other keys that are not inherited are left
+	* unset, so the options passed to the transport do not change otherwise.
+	*
+	* The check is against Object.prototype rather than `key in options`: the
+	* initial options object has a null prototype, and follow-redirects copies it
+	* into a plain object that inherits from Object.prototype.
+	*
+	* @param {Object<string, any>} options
+	*/
+	function setRedirectDefaults(options) {
+		REDIRECT_OPTION_KEYS.forEach((key) => {
+			if (utils$1.hasOwnProp(options, key)) return;
+			if (key in Object.prototype || RESPONSE_OPTION_KEYS.has(key)) options[key] = void 0;
+		});
+	}
 	/**
 	* If the proxy, auth, sensitive header, or config beforeRedirects functions are defined,
 	* call them with the options object.
@@ -34180,15 +34244,17 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	* @returns {Object<string, any>}
 	*/
 	function dispatchBeforeRedirect(options, responseDetails, requestDetails) {
-		if (!isSameOriginRedirect(options, requestDetails)) {
-			stripMatchingHeaders(options.headers, /* @__PURE__ */ new Set(["authorization", "cookie"]));
-			delete options.auth;
-		}
+		options.auth = void 0;
+		options.query = void 0;
+		if (!isSameOriginRedirect(options, requestDetails)) stripMatchingHeaders(options.headers, /* @__PURE__ */ new Set(["authorization", "cookie"]));
 		if (options.beforeRedirects.proxy) options.beforeRedirects.proxy(options);
 		if (options.beforeRedirects.auth) options.beforeRedirects.auth(options);
 		if (options.beforeRedirects.sensitiveHeaders) options.beforeRedirects.sensitiveHeaders(options, requestDetails);
 		if (options.beforeRedirects.direct) options.beforeRedirects.direct(options);
 		if (options.beforeRedirects.config) options.beforeRedirects.config(options, responseDetails, requestDetails);
+		if (options.host && !options.hostname) options.hostname = options.host;
+		options.host = void 0;
+		setRedirectDefaults(options);
 	}
 	function stripMatchingHeaders(headers, sensitiveSet) {
 		if (!headers) return;
@@ -34410,8 +34476,7 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 					connectPhaseTimer = null;
 				}
 			}
-			function createTimeoutError() {
-				const configTimeout = own("timeout");
+			function createTimeoutError(configTimeout = own("timeout")) {
 				let timeoutErrorMessage = configTimeout ? "timeout of " + configTimeout + "ms exceeded" : "timeout exceeded";
 				const configTimeoutErrorMessage = own("timeoutErrorMessage");
 				if (configTimeoutErrorMessage) timeoutErrorMessage = configTimeoutErrorMessage;
@@ -34479,7 +34544,7 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			}
 			if (supportedProtocols.indexOf(protocol) === -1) return reject(new AxiosError("Unsupported protocol " + protocol, AxiosError.ERR_BAD_REQUEST, config));
 			const headers = AxiosHeaders.from(config.headers).normalize();
-			headers.set("User-Agent", "axios/1.21.0", false);
+			headers.set("User-Agent", "axios/1.22.0", false);
 			const { onUploadProgress, onDownloadProgress } = config;
 			const maxRate = config.maxRate;
 			let maxUploadRate = void 0;
@@ -34515,11 +34580,6 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 				maxUploadRate = maxRate[0];
 				maxDownloadRate = maxRate[1];
 			} else maxUploadRate = maxDownloadRate = maxRate;
-			if (data && (onUploadProgress || maxUploadRate)) {
-				if (!utils$1.isStream(data)) data = stream.Readable.from(data, { objectMode: false });
-				data = stream.pipeline([data, new AxiosTransformStream({ maxRate: utils$1.toFiniteNumber(maxUploadRate) })], utils$1.noop);
-				onUploadProgress && data.on("progress", flushOnFinish(data, progressEventDecorator(contentLength, progressEventReducer(asyncDecorator(onUploadProgress, scheduleProgress), false, 3))));
-			}
 			let auth = void 0;
 			const configAuth = own("auth");
 			if (configAuth) {
@@ -34533,9 +34593,9 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 				auth = urlUsername + ":" + urlPassword;
 			}
 			auth && headers.delete("authorization");
-			let path$1;
+			let path;
 			try {
-				path$1 = buildURL(parsed.pathname + parsed.search, own("params"), own("paramsSerializer")).replace(/^\?/, "");
+				path = buildURL(parsed.pathname + parsed.search, own("params"), own("paramsSerializer")).replace(/^\?/, "");
 			} catch (err) {
 				return reject(AxiosError.from(err, AxiosError.ERR_BAD_REQUEST, config, null, null, {
 					url: own("url"),
@@ -34545,7 +34605,7 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			headers.set("Accept-Encoding", utils$1.hasOwnProp(transitional, "advertiseZstdAcceptEncoding") && transitional.advertiseZstdAcceptEncoding === true ? ACCEPT_ENCODING_WITH_ZSTD : ACCEPT_ENCODING, false);
 			if (isHttp2 && lookup) http2Options = Object.assign(Object.create(null), http2Options, { lookup });
 			const options = Object.assign(Object.create(null), {
-				path: path$1,
+				path,
 				method,
 				headers: toByteStringHeaderObject(headers),
 				agents: {
@@ -34564,14 +34624,17 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			let proxyApplied = false;
 			if (socketPath) {
 				if (typeof socketPath !== "string") return reject(new AxiosError("socketPath must be a string", AxiosError.ERR_BAD_OPTION_VALUE, config));
+				let connectSocketPath = socketPath;
 				const allowedSocketPaths = own("allowedSocketPaths");
 				if (allowedSocketPaths != null) {
 					const allowed = Array.isArray(allowedSocketPaths) ? allowedSocketPaths : [allowedSocketPaths];
-					const resolvedSocket = path.resolve(socketPath);
-					if (!allowed.some((entry) => typeof entry === "string" && path.resolve(entry) === resolvedSocket)) return reject(new AxiosError(`socketPath "${socketPath}" is not permitted by allowedSocketPaths`, AxiosError.ERR_BAD_OPTION_VALUE, config));
+					connectSocketPath = getConnectSocketPath(socketPath);
+					const normalizedSocket = normalizeSocketPath(connectSocketPath);
+					if (!allowed.some((entry) => typeof entry === "string" && normalizeSocketPath(entry) === normalizedSocket)) return reject(new AxiosError(`socketPath "${socketPath}" is not permitted by allowedSocketPaths`, AxiosError.ERR_BAD_OPTION_VALUE, config));
 				}
-				options.socketPath = socketPath;
+				options.socketPath = connectSocketPath;
 			} else {
+				if ("socketPath" in Object.prototype) options.socketPath = void 0;
 				options.hostname = parsed.hostname.startsWith("[") ? parsed.hostname.slice(1, -1) : parsed.hostname;
 				options.port = parsed.port;
 				proxyApplied = setProxy(options, configProxy, protocol + "//" + parsed.hostname + (parsed.port ? ":" + parsed.port : "") + options.path, false, httpsAgent, httpAgent, !isHttp2);
@@ -34590,8 +34653,10 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 				transport = http2Transport;
 			} else {
 				const configTransport = own("transport");
-				if (configTransport) transport = configTransport;
-				else if (maxRedirects === 0) {
+				if (configTransport) {
+					setRedirectDefaults(options);
+					transport = configTransport;
+				} else if (maxRedirects === 0) {
 					transport = isHttpsRequest ? https : http;
 					isNativeTransport = true;
 				} else {
@@ -34623,12 +34688,26 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 							};
 						}
 					}
+					setRedirectDefaults(options);
 					transport = isHttpsRequest ? httpsFollow : httpFollow;
 				}
 			}
 			if (maxBodyLength > -1) options.maxBodyLength = maxBodyLength;
 			else options.maxBodyLength = 1e400;
 			options.insecureHTTPParser = Boolean(own("insecureHTTPParser"));
+			const rawTimeout = own("timeout");
+			let timeoutString;
+			let parsedTimeout;
+			if (rawTimeout) {
+				timeoutString = `${rawTimeout}`;
+				parsedTimeout = parseInt(timeoutString, 10);
+				if (parseFloat(timeoutString) < 0 || parsedTimeout < 0) return reject(createTimeoutError(timeoutString));
+			}
+			if (data && (onUploadProgress || maxUploadRate)) {
+				if (!utils$1.isStream(data)) data = stream.Readable.from(data, { objectMode: false });
+				data = stream.pipeline([data, new AxiosTransformStream({ maxRate: utils$1.toFiniteNumber(maxUploadRate) })], utils$1.noop);
+				onUploadProgress && data.on("progress", flushOnFinish(data, progressEventDecorator(contentLength, progressEventReducer(asyncDecorator(onUploadProgress, scheduleProgress), false, 3))));
+			}
 			req = transport.request(options, function handleResponse(res) {
 				clearConnectPhaseTimer();
 				if (req.destroyed) return;
@@ -34757,15 +34836,15 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 				for (const socket of boundSockets) if (socket[kAxiosCurrentReq] === req) socket[kAxiosCurrentReq] = null;
 				boundSockets.clear();
 			});
-			if (own("timeout")) {
-				const timeout = parseInt(own("timeout"), 10);
-				if (Number.isNaN(timeout)) {
+			if (rawTimeout) {
+				const timeout = parsedTimeout;
+				if (!Number.isFinite(timeout)) {
 					abort(new AxiosError("error trying to parse `config.timeout` to int", AxiosError.ERR_BAD_OPTION_VALUE, config, req));
 					return;
 				}
 				const handleTimeout = function handleTimeout() {
 					if (isDone) return;
-					abort(createTimeoutError());
+					abort(createTimeoutError(timeoutString));
 				};
 				if (isNativeTransport && timeout > 0) connectPhaseTimer = setTimeout(handleTimeout, timeout);
 				req.setTimeout(timeout, handleTimeout);
@@ -35375,6 +35454,7 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 					if (onProgress) onProgress(bytes += len);
 					controller.enqueue(new Uint8Array(value));
 				} catch (err) {
+					iterator.return().catch(() => {});
 					_onFinish(err);
 					throw err;
 				}
@@ -35502,6 +35582,21 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			return false;
 		}
 	};
+	const ignoreRejection = (result) => {
+		try {
+			if (result !== null && (typeof result === "object" || typeof result === "function")) {
+				const then = result.then;
+				if (isFunction(then)) then.call(result, void 0, utils$1.noop);
+			}
+		} catch (e) {}
+	};
+	const cancelProbeBody = (body) => {
+		if (body == null) return;
+		try {
+			const cancel = body.cancel;
+			if (isFunction(cancel)) ignoreRejection(cancel.call(body));
+		} catch (e) {}
+	};
 	const maybeWithAuthCredentials = (url) => {
 		const protocolIndex = url.indexOf("://");
 		let urlToCheck = url;
@@ -35535,10 +35630,17 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 				}
 			});
 			const hasContentType = request.headers.has("Content-Type");
-			if (request.body != null) request.body.cancel();
+			if (request.body != null) ignoreRejection(request.body.cancel());
 			return duplexAccessed && !hasContentType;
 		});
-		const supportsResponseStream = isResponseSupported && isReadableStreamSupported && test(() => utils$1.isReadableStream(new Response("").body));
+		const supportsResponseStream = isResponseSupported && isReadableStreamSupported && test(() => {
+			const probeBody = new Response("").body;
+			try {
+				return utils$1.isReadableStream(probeBody);
+			} finally {
+				cancelProbeBody(probeBody);
+			}
+		});
 		const requestDefaults = Object.assign(Object.create(null), DEFAULT_REQUEST_OPTIONS);
 		if (isRequestSupported && !test(() => new Request(platform.origin, requestDefaults))) {
 			delete requestDefaults.cache;
@@ -35660,7 +35762,7 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 					const contentType = headers.getContentType();
 					if (contentType && /^multipart\/form-data/i.test(contentType) && !/boundary=/i.test(contentType)) headers.delete("content-type");
 				}
-				headers.set("User-Agent", "axios/1.21.0", false);
+				headers.set("User-Agent", "axios/1.22.0", false);
 				const safeFetchOptions = fetchOptions == null ? fetchOptions : Object.assign(Object.create(null), fetchOptions);
 				if (safeFetchOptions) {
 					delete safeFetchOptions.body;
@@ -35783,6 +35885,20 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		};
 	};
 	const seedCache = /* @__PURE__ */ new Map();
+	const createdAdapters = /* @__PURE__ */ new WeakSet();
+	const createAdapter = (env) => {
+		const adapter = factory(env);
+		adapter && createdAdapters.add(adapter);
+		return adapter;
+	};
+	/**
+	* Check whether a function was created by the fetch adapter factory.
+	*
+	* @param {*} adapter The value to check
+	*
+	* @returns {boolean} `true` for a built-in fetch adapter
+	*/
+	const isFetchAdapter = (adapter) => createdAdapters.has(adapter);
 	const getFetch = (config) => {
 		const env = Object.create(null);
 		const configuredEnv = config && utils$1.hasOwnProp(config, "env") && config.env;
@@ -35805,7 +35921,7 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		while (i--) {
 			seed = seeds[i];
 			target = map.get(seed);
-			target === void 0 && map.set(seed, target = i ? /* @__PURE__ */ new Map() : factory(env));
+			target === void 0 && map.set(seed, target = i ? /* @__PURE__ */ new Map() : createAdapter(env));
 			map = target;
 		}
 		return target;
@@ -35887,6 +36003,15 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		return adapter;
 	}
 	/**
+	* Check whether a resolved adapter function is one of the built-in adapters.
+	*
+	* @param {Function} adapter The adapter resolved by `getAdapter`
+	* @returns {boolean} `true` for the built-in `xhr`, `http` or `fetch` adapter
+	*/
+	function isBuiltinAdapter(adapter) {
+		return !!adapter && (adapter === knownAdapters.xhr || adapter === knownAdapters.http || isFetchAdapter(adapter));
+	}
+	/**
 	* Exports Axios adapters and utility to resolve an adapter
 	*/
 	var adapters = {
@@ -35896,11 +36021,52 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		*/
 		getAdapter,
 		/**
+		* Check whether a resolved adapter is a built-in one.
+		* @type {Function}
+		*/
+		isBuiltinAdapter,
+		/**
 		* Exposes all known adapters
 		* @type {Object<string, Function|Object>}
 		*/
 		adapters: knownAdapters
 	};
+	/**
+	* Reject a `null` or `undefined` url that a built-in adapter would send
+	* somewhere the caller did not choose.
+	*
+	* With params, the nullish url becomes a query-only url such as `?foo=bar`,
+	* which a browser resolves against the current page. Without params, XHR
+	* requests `./null` or `./undefined` and the Node adapter throws a native
+	* `TypeError`.
+	*
+	* The request still has a destination when `baseURL` is set, or when the Node
+	* HTTP adapter is given a `socketPath`. A caller-supplied adapter handles its
+	* own destination and is not checked.
+	*
+	* `dispatchRequest` and `Axios#getUri` both call this, so `getUri` rejects
+	* exactly the configs that a request would reject. Request interceptors are
+	* not run by `getUri`, so a url that an interceptor would supply is still
+	* missing there. Keep this out of `buildURL` and `buildFullPath`: they only
+	* format urls and have other callers.
+	*
+	* @param {Object} config The merged request config
+	* @param {Function} resolveAdapter Returns the adapter that handles the
+	* request. Called only for a nullish url without `baseURL`, so a usable url
+	* never depends on adapter resolution.
+	*
+	* @returns {void}
+	*/
+	function assertValidRequestUrl(config, resolveAdapter) {
+		const url = utils$1.getSafeProp(config, "url");
+		if (url !== null && url !== void 0) return;
+		if (utils$1.getSafeProp(config, "baseURL")) return;
+		const adapter = resolveAdapter();
+		const httpAdapter = adapters.adapters.http;
+		if (httpAdapter && adapter === httpAdapter && utils$1.getSafeProp(config, "socketPath")) return;
+		if (!adapters.isBuiltinAdapter(adapter)) return;
+		throw new AxiosError(`Invalid URL: url cannot be ${url === null ? "null" : "undefined"} when baseURL is not set`, AxiosError.ERR_INVALID_URL, config);
+	}
 	/**
 	* Throws a `CanceledError` if cancellation has been requested.
 	*
@@ -35913,18 +36079,31 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		if (config.signal && config.signal.aborted) throw new CanceledError(null, config);
 	}
 	/**
-	* Milliseconds elapsed since `start`, floored at zero.
+	* Resolve the clock used to time adapter execution.
 	*
-	* Wall-clock, to match the rest of the codebase (speedometer, throttle,
-	* AxiosTransformStream). A backwards clock adjustment mid-request would
-	* otherwise produce a negative duration, so the result is clamped.
+	* Prefers the monotonic `performance.now()` so wall-clock adjustments do not
+	* skew the measurement, and so frameworks that forbid reading the current
+	* time during prerendering (e.g. Next.js Cache Components) accept it. Falls
+	* back to `Date.now()` in runtimes without the High Resolution Time API.
 	*
-	* @param {number} start Timestamp from `Date.now()`
+	* @returns {() => number} Millisecond clock
+	*/
+	function resolveClock() {
+		return typeof performance !== "undefined" && utils$1.isFunction(performance.now) ? () => performance.now() : Date.now;
+	}
+	/**
+	* Whole milliseconds elapsed since `start`, floored at zero.
+	*
+	* Rounded so the value stays an integer as with `Date.now()`. The fallback
+	* wall clock can move backwards mid-request, so the result is clamped.
+	*
+	* @param {() => number} now Clock returned by `resolveClock()`
+	* @param {number} start Timestamp read from `now`
 	*
 	* @returns {number} Non-negative elapsed milliseconds
 	*/
-	function elapsedSince(start) {
-		return Math.max(0, Date.now() - start);
+	function elapsedSince(now, start) {
+		return Math.max(0, Math.round(now() - start));
 	}
 	/**
 	* Dispatch a request to the server using the configured adapter.
@@ -35944,10 +36123,12 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			"patch"
 		].indexOf(config.method) !== -1) config.headers.setContentType("application/x-www-form-urlencoded", false);
 		const adapter = adapters.getAdapter(config.adapter || defaults.adapter, config);
-		const start = Date.now();
+		assertValidRequestUrl(config, () => adapter);
+		const now = resolveClock();
+		const start = now();
 		return adapter(config).then(function onAdapterResolution(response) {
 			throwIfCancellationRequested(config);
-			response.duration = elapsedSince(start);
+			response.duration = elapsedSince(now, start);
 			config.response = response;
 			try {
 				response.data = transformData.call(config, config.transformResponse, response);
@@ -35960,7 +36141,7 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 			if (!isCancel(reason)) {
 				throwIfCancellationRequested(config);
 				if (reason && reason.response) {
-					reason.response.duration = elapsedSince(start);
+					reason.response.duration = elapsedSince(now, start);
 					config.response = reason.response;
 					try {
 						reason.response.data = transformData.call(config, config.transformResponse, reason.response);
@@ -35998,7 +36179,7 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	*/
 	validators$1.transitional = function transitional(validator, version, message) {
 		function formatMessage(opt, desc) {
-			return "[Axios v1.21.0] Transitional option '" + opt + "'" + desc + (message ? ". " + message : "");
+			return "[Axios v1.22.0] Transitional option '" + opt + "'" + desc + (message ? ". " + message : "");
 		}
 		return (value, opt, opts) => {
 			if (validator === false) throw new AxiosError(formatMessage(opt, " has been removed" + (version ? " in " + version : "")), AxiosError.ERR_DEPRECATED);
@@ -36211,6 +36392,7 @@ var require_axios = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 		}
 		getUri(config) {
 			config = mergeConfig(this.defaults, config);
+			assertValidRequestUrl(config, () => adapters.getAdapter(config.adapter || defaults.adapter, config));
 			return buildURL(buildFullPath(config.baseURL, config.url, config.allowAbsoluteUrls, config), config.params, config.paramsSerializer);
 		}
 	};

@@ -1670,7 +1670,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ---
 
 Name: axios
-Version: 1.21.0
+Version: 1.22.0
 License: MIT
 Private: false
 Description: Promise based HTTP client for the browser and node.js
@@ -1678,8 +1678,8 @@ Repository: https://github.com/axios/axios.git
 Homepage: https://axios-http.com
 Author: Matt Zabriskie
 Contributors:
-  Matt Zabriskie (https://github.com/mzabriskie)
   Jay (https://github.com/jasonsaayman)
+  Matt Zabriskie (https://github.com/mzabriskie)
   Dmitriy Mozgovoy (https://github.com/DigitalBrainJS)
   Nick Uraltsev (https://github.com/nickuraltsev)
   Emily Morehouse (https://github.com/emilyemorehouse)
